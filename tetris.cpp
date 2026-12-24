@@ -15,7 +15,45 @@ int main() {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        // Your game goes here.
+        if(is_key_pressed('W'))
+        {
+            img.pic[1][150][0] = 255;
+            img.pic[1][150][1] = 0;
+            img.pic[1][150][2] = 0;
+        }
+        int x = img.W;
+        int y = img.H;
+        int r = 0;
+        int g = 0;
+        int b = 0;
+        double t;
+        if(t + 0.1 < get_time())
+                {
+                    t = get_time();
+        while(y > 0)
+        {
+            while(x > 0)
+            {
+                // if current pixel is not black
+                if(img.pic[y][x][0] != 0 || img.pic[y][x][1] != 0 || img.pic[y][x][2] != 0)
+                {
+                    if(img.pic[y + 1][x][0] == 0 && img.pic[y + 1][x][1] == 0 && img.pic[y + 1][x][2] == 0)
+                    {
+                        img.pic[y + 1][x][0] = img.pic[y][x][0];
+                        img.pic[y + 1][x][1] = img.pic[y][x][1];
+                        img.pic[y + 1][x][2] = img.pic[y][x][2];
+                        img.pic[y][x][0] = 0;
+                        img.pic[y][x][1] = 0;
+                        img.pic[y][x][2] = 0; 
+                    }
+                }
+                x--;
+                
+            }
+            x = img.W;
+            y--;
+        }
+    }
     }
 
     return 0;
