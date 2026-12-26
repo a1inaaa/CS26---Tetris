@@ -1,13 +1,19 @@
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
+    srand(time(0));
     img.W = 300;
     img.H = 600;
+    const int width = 300;
+    const int height = 600;
+    double t = 0;
 
     cout << "Q: quit\n";
 
@@ -17,17 +23,36 @@ int main() {
         }
         if(is_key_pressed('W'))
         {
-            img.pic[1][150][0] = 255;
-            img.pic[1][150][1] = 0;
-            img.pic[1][150][2] = 0;
+            int randomNumber = rand() % 100 + 1;
+            int randomR = rand() % 255 + 1;
+            int randomG = rand() % 255 + 1;
+            int randomB = rand() % 255 + 1;
+            int c = 10;
+            while(c > 0)
+            {
+            int i = 5;
+            while(i > 0)
+            {
+            img.pic[i][145 + c + randomNumber][0] = randomR;
+            img.pic[i][145 + c + randomNumber][1] = randomG;
+            img.pic[i][145 + c + randomNumber][2] = randomB;
+            i--;
+            }
+            c--;
+            }
         }
-        int x = img.W;
-        int y = img.H;
-        int r = 0;
-        int g = 0;
-        int b = 0;
-        double t;
-        if(t + 0.1 < get_time())
+        int  x = img.W - 1;
+        int y = img.H - 1;
+        int currentr = 0;
+        int currentg = 0;
+        int currentb = 0;
+        static int currentObjectX[width * height];
+        static int currentObjectY[height * width];
+        int currentcounter = 0;
+        static int blacklistWidth[width * height];
+        static int blacklistHeight[height * width];
+        int blacklistcount = 0;
+        if(t + 0.01 < get_time())
                 {
                     t = get_time();
         while(y > 0)
@@ -37,15 +62,115 @@ int main() {
                 // if current pixel is not black
                 if(img.pic[y][x][0] != 0 || img.pic[y][x][1] != 0 || img.pic[y][x][2] != 0)
                 {
-                    if(img.pic[y + 1][x][0] == 0 && img.pic[y + 1][x][1] == 0 && img.pic[y + 1][x][2] == 0)
+                    // save colour of current pixel
+                    currentr = img.pic[y][x][0];
+                    currentg = img.pic[y][x][1];
+                    currentb = img.pic[y][x][2];
+                    // save coordinates of current pixel
+                    currentObjectX[currentcounter] = x;
+                    currentObjectY[currentcounter] = y;
+                    currentcounter++;
+                    blacklistHeight[blacklistcount] = y;
+                    blacklistWidth[blacklistcount] = x;
+                    blacklistcount++;
+                    // object definition loop
+                    bool swap = true;
+                    int tempx = x;
+                    int tempy = y;
+                    while(swap == true)
                     {
-                        img.pic[y + 1][x][0] = img.pic[y][x][0];
-                        img.pic[y + 1][x][1] = img.pic[y][x][1];
-                        img.pic[y + 1][x][2] = img.pic[y][x][2];
-                        img.pic[y][x][0] = 0;
-                        img.pic[y][x][1] = 0;
-                        img.pic[y][x][2] = 0; 
+                    swap = false;
+                    int newestcoordx = 0;
+                    int newestcoordy = 0;
+                    // if current pixel has another pixel of the same object to its right and that pixel has not already been checked
+                    if(img.pic[tempy][tempx + 1][0] == currentr && img.pic[tempy][tempx + 1][1] == currentg && img.pic[tempy][tempx + 1][2] == currentb && img.BlacklistChecker(blacklistWidth,blacklistHeight,blacklistcount,tempx + 1,tempy) == false)
+                    {
+                        currentObjectX[currentcounter] = tempx + 1;
+                        currentObjectY[currentcounter] = tempy;
+                        currentcounter++;
+                        blacklistHeight[blacklistcount] = tempy;
+                        blacklistWidth[blacklistcount] = tempx + 1;
+                        blacklistcount++;
+                        swap = true;
+                        // sets the adjacent pixels coords as the latest detected object part
+                        newestcoordx = tempx + 1;
+                        newestcoordy = tempy;
                     }
+                    // if current pixel has another pixel of the same object under it
+                    if(img.pic[tempy + 1][tempx][0] == currentr && img.pic[tempy + 1][tempx][1] == currentg && img.pic[tempy + 1][tempx][2] == currentb && img.BlacklistChecker(blacklistWidth,blacklistHeight,blacklistcount,tempx,tempy + 1) == false)
+                    {
+                        currentObjectX[currentcounter] = tempx;
+                        currentObjectY[currentcounter] = tempy + 1;
+                        currentcounter++;
+                        blacklistHeight[blacklistcount] = tempy + 1;
+                        blacklistWidth[blacklistcount] = tempx;
+                        blacklistcount++;
+                        swap = true;
+                        // sets the adjacent pixels coords as the latest detected object part
+                        newestcoordx = tempx;
+                        newestcoordy = tempy + 1;
+                    }
+                    // if current pixel has another pixel of the same object to its left
+                    if(img.pic[tempy][tempx - 1][0] == currentr && img.pic[tempy][tempx - 1][1] == currentg && img.pic[tempy][tempx - 1][2] == currentb && img.BlacklistChecker(blacklistWidth,blacklistHeight,blacklistcount,tempx - 1,tempy) == false)
+                    {
+                        currentObjectX[currentcounter] = tempx - 1;
+                        currentObjectY[currentcounter] = tempy;
+                        currentcounter++;
+                        blacklistHeight[blacklistcount] = tempy;
+                        blacklistWidth[blacklistcount] = tempx - 1;
+                        blacklistcount++;
+                        swap = true;
+                        // sets the adjacent pixels coords as the latest detected object part
+                        newestcoordx = tempx - 1;
+                        newestcoordy = tempy;
+                    }
+                    // if current pixel has another pixel of the same object above it
+                    if(img.pic[tempy - 1][tempx][0] == currentr && img.pic[tempy - 1][tempx][1] == currentg && img.pic[tempy - 1][tempx][2] == currentb && img.BlacklistChecker(blacklistWidth,blacklistHeight,blacklistcount,tempx,tempy - 1) == false)
+                    {
+                        currentObjectX[currentcounter] = tempx;
+                        currentObjectY[currentcounter] = tempy - 1;
+                        currentcounter++;
+                        blacklistHeight[blacklistcount] = tempy - 1;
+                        blacklistWidth[blacklistcount] = tempx;
+                        blacklistcount++;
+                        swap = true;
+                        // sets the adjacent pixels coords as the latest detected object part
+                        newestcoordx = tempx;
+                        newestcoordy = tempy - 1;
+                    }
+                    if(newestcoordx != 0){tempx = newestcoordx;}
+                    if(newestcoordy != 0){tempy = newestcoordy;}
+                    }
+                    int temp = 0;
+                    bool blocked = false;
+                    while(temp < currentcounter)
+                    {
+                        // if current pixel has black under it or same colour as object
+                        if((img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][0] != 0 || img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][1] != 0 || img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][2] != 0)
+                        && (img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][0] != currentr || img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][1] != currentg ||img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][2] != currentb ))
+                        {
+                            blocked = true;
+                        }
+
+                        temp++;
+                    }
+                    if(!blocked)
+                    {
+                        temp = 0;
+                        while(temp < currentcounter)
+                        {
+                        img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][0] = img.pic[currentObjectY[temp]][currentObjectX[temp]][0]; 
+                            img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][1] = img.pic[currentObjectY[temp]][currentObjectX[temp]][1];
+                            img.pic[currentObjectY[temp] + 1][currentObjectX[temp]][2] = img.pic[currentObjectY[temp]][currentObjectX[temp]][2];
+
+                            img.pic[currentObjectY[temp]][currentObjectX[temp]][0] = 0;
+                            img.pic[currentObjectY[temp]][currentObjectX[temp]][1] = 0;
+                            img.pic[currentObjectY[temp]][currentObjectX[temp]][2] = 0;
+                            temp++;
+                        }
+                    }
+                    currentcounter = 0;
+                    
                 }
                 x--;
                 
