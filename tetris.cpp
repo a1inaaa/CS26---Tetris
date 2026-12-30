@@ -10,14 +10,54 @@ Picture img; // Draw everything into this Picture and display() will show it in 
 int main() {
     img.W = 300;
     img.H = 600;
-
+    int game[20][10] = {0};
+    int currentShape[4][4] = {{0,1,0,0},
+                              {1,1,1,0},
+                              {0,0,0,0},
+                              {0,0,0,0}};
     cout << "Q: quit\n";
-
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        
+        //the position on the board of the shape, from its top leftmost
+        int shapeX = 0;
+        int shapeY = 0;
+        bool canGoDown = true;
+        int y = 0;
+        while(y < 4)
+        {
+            int x = 0;
+            while(x < 4)
+            {
+                if(currentShape[y][x] == 1)
+                {
+                    if(shapeY + y + 1 >= 20 || game[shapeY + y + 1][shapeX + x] == 1)
+                    {
+                        canGoDown = false;
+                    }
+                }
+                x++;
+            }
+            y++;
+        }
+        if(canGoDown)
+        {
+            cout << "can go down \n";
+        }
+        y = 0;
+        while(y < 4)
+        {
+            int x = 0;
+            while(x < 4)
+            {
+                cout << game[y][x] << ' ';
+                x++;
+            }
+            y++;
+            cout << '\n';
+        }
+        system("cls");
     }
 
     return 0;
