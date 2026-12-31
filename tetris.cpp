@@ -8,22 +8,104 @@ using namespace std;
 Picture img; // Draw everything into this Picture and display() will show it in a window.
 
 int main() {
+    double time = get_time();
     img.W = 300;
     img.H = 600;
     //the position on the board of the shape, from its top leftmost
     int shapeX = 0;
     int shapeY = 0;
     int game[20][10] = {0};
+    int gamecol[20][10][3] = {0};
     int currentShape[4][4] = {{0,1,0,0},
                               {1,1,1,0},
                               {0,0,0,0},
                               {0,0,0,0}};
+    int currentcol[3] = {0,255,0};
     cout << "Q: quit\n";
     while (display(img, 60)) {
+        
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
+        if (is_key_pressed('D')) {
+            bool cantmove = false;
+            int y = 0;
+            while(y < 4)
+            {
+                int x = 0;
+                while(x < 4)
+                {
+                    if(currentShape[y][x] == 1)
+                    {
+                        if(shapeX + x + 1 >= 10 || game[shapeY + y][shapeX + x + 1] == 1)
+                        {
+                            cantmove = true;
+                        }
+                    }
+                    x++;
+                }
+                y++;
+            }
+            if(!cantmove)
+            {
+                shapeX++;
+            }
+        }
+        if (is_key_pressed('A')) {
+            bool cantmove = false;
+            int y = 0;
+            while(y < 4)
+            {
+                int x = 0;
+                while(x < 4)
+                {
+                    if(currentShape[y][x] == 1)
+                    {
+                        if(shapeX + x - 1 < 0 || game[shapeY + y][shapeX + x - 1] == 1)
+                        {
+                            cantmove = true;
+                        }
+                    }
+                    x++;
+                }
+                y++;
+            }
+            if(!cantmove)
+            {
+                shapeX--;
+            }
+        }
         bool canGoDown = true;
+        int cloneY = shapeY;
+        int cloneX = shapeX;
+        while(canGoDown)
+        {
+        bool canGoDown = true;
+        int y = 0;
+        while(y < 4)
+        {
+            int x = 0;
+            while(x < 4)
+            {
+                if(currentShape[y][x] == 1)
+                {
+                    if(cloneY + y + 1 >= 20 || game[cloneY + y + 1][cloneX + x] == 1)
+                    {
+                        canGoDown = false;
+                    }
+                }
+                x++;
+            }
+            y++;
+        }
+        cloneY++;
+    }
+
+
+
+
+
+        canGoDown = true;
         int y = 0;
         while(y < 4)
         {
@@ -41,29 +123,119 @@ int main() {
             }
             y++;
         }
-        if(canGoDown)
+        if(canGoDown && time + 1 < get_time())
         {
+            time = get_time();
             cout << "can go down \n";
             shapeY++;
         }
+        if(!canGoDown)
+        {
+            int y = 0;
+            while(y < 4)
+            {
+                int x = 0;
+                while(x < 4)
+                    {
+                        if(currentShape[y][x] == 1)
+                        {
+                            game[shapeY + y][shapeX + x] = 1;
+                            gamecol[shapeY + y][shapeX + x][0] = currentcol[0];
+                            gamecol[shapeY + y][shapeX + x][1] = currentcol[1];
+                            gamecol[shapeY + y][shapeX + x][2] = currentcol[2];
+                            currentShape[y][x] = 0;
+                        }
+                        x++;
+                    }
+                y++;
+            }
+            shapeX = 0;
+            shapeY = 0;
+        }
         y = 0;
-        double time = get_time();
         while(y < 20)
         {
-            if(time + 0.1 < get_time())
-            {
-                time = get_time();
                 int x = 0;
                 while(x < 10)
                 {
-                    cout << game[y][x] << ' ';
+                    
+                    //DrawRectangle(x * 30,y * 30,30,30,BLUE);
+                    int imgy = 0;
+                    while(imgy < 30)
+                    {
+                        int imgx = 0;
+                        while(imgx < 30)
+                        {
+                            if(game[y][x] == 1)
+                            {
+                                int colr = currentcol[0];
+                                int colg = currentcol[1];
+                                int colb = currentcol[2];
+                                if(imgx == 29 || imgx == 0 || imgy == 29 || imgy == 0)
+                                {
+                                    colr = 100;
+                                    colg = 100;
+                                    colb = 100;
+                                }
+                                img.pic[imgy + y * 30][imgx + x * 30][0] = colr;
+                                img.pic[imgy + y * 30][imgx + x * 30][1] = colg;
+                                img.pic[imgy + y * 30][imgx + x * 30][2] = colb;
+                            }
+                            else if(game[y][x] == 0)
+                            {
+                                int col = 0;
+                                if(imgx == 29 || imgx == 0 || imgy == 29 || imgy == 0)
+                                {
+                                    col = 50;
+                                }
+                                img.pic[imgy + y * 30][imgx + x * 30][0] = col;
+                                img.pic[imgy + y * 30][imgx + x * 30][1] = col;
+                                img.pic[imgy + y * 30][imgx + x * 30][2] = col;
+                            }
+                        imgx++;
+                        }
+                        imgy++;
+                    }
                     x++;
                 }
                 y++;
-                cout << '\n';
-            }
         }
-        system("cls");
+        y = 0;
+        while(y < 4)
+        {
+                int x = 0;
+                while(x < 4)
+                {
+                    if(currentShape[y][x] == 1)
+                    {
+                    //DrawRectangle(shapeX + x * 30,shapeY + y * 30,30,30,BLUE);
+                    int imgy = 0;
+                    while(imgy < 30)
+                    {
+                        int imgx = 0;
+                        while(imgx < 30)
+                        {
+                            int colr = currentcol[0];
+                            int colg = currentcol[1];
+                            int colb = currentcol[2];
+                            if(imgx == 29 || imgx == 0 || imgy == 29 || imgy == 0)
+                            {
+                                colr = 100;
+                                colg = 100;
+                                colb = 100;
+                            }
+                            img.pic[imgy + (shapeY + y) * 30][imgx + (shapeX + x) * 30][0] = colr;
+                            img.pic[imgy + (shapeY + y) * 30][imgx + (shapeX + x) * 30][1] = colg;
+                            img.pic[imgy + (shapeY + y) * 30][imgx + (shapeX + x) * 30][2] = colb;
+                        imgx++;
+                        }
+                        imgy++;
+                    }
+                    }
+                    x++;
+                }
+                y++;
+        }
     }
 
     return 0;
