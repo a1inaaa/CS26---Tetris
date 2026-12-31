@@ -75,13 +75,40 @@ int main() {
                 shapeX--;
             }
         }
+
+        if(is_key_pressed('S'))
+        {
+            bool canGoDown = true;
+            shapeY = shapeY - 1;
+            while(canGoDown)
+            {
+            int y = 0;
+            shapeY++;
+            while(y < 4)
+            {
+                int x = 0;
+                while(x < 4)
+                {
+                    if(currentShape[y][x] == 1)
+                    {
+                        if(shapeY + y + 1 >= 20 || game[shapeY + y + 1][shapeX + x] == 1)
+                        {
+                            canGoDown = false;
+                        }
+                    }
+                    x++;
+                }
+                y++;
+            }
+        }
+        }
         bool canGoDown = true;
-        int cloneY = shapeY;
+        int cloneY = shapeY - 1;
         int cloneX = shapeX;
         while(canGoDown)
         {
-        bool canGoDown = true;
         int y = 0;
+        cloneY++;
         while(y < 4)
         {
             int x = 0;
@@ -98,7 +125,6 @@ int main() {
             }
             y++;
         }
-        cloneY++;
     }
 
 
@@ -143,7 +169,7 @@ int main() {
                             gamecol[shapeY + y][shapeX + x][0] = currentcol[0];
                             gamecol[shapeY + y][shapeX + x][1] = currentcol[1];
                             gamecol[shapeY + y][shapeX + x][2] = currentcol[2];
-                            currentShape[y][x] = 0;
+                            //currentShape[y][x] = 0;
                         }
                         x++;
                     }
@@ -200,6 +226,7 @@ int main() {
                 }
                 y++;
         }
+        // Draw current shape and the projection
         y = 0;
         while(y < 4)
         {
@@ -220,6 +247,9 @@ int main() {
                             int colb = currentcol[2];
                             if(imgx == 29 || imgx == 0 || imgy == 29 || imgy == 0)
                             {
+                                img.pic[imgy + (cloneY + y) * 30][imgx + (cloneX + x) * 30][0] = colr;
+                                img.pic[imgy + (cloneY + y) * 30][imgx + (cloneX + x) * 30][1] = colg;
+                                img.pic[imgy + (cloneY + y) * 30][imgx + (cloneX + x) * 30][2] = colb;
                                 colr = 100;
                                 colg = 100;
                                 colb = 100;
