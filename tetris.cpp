@@ -9,7 +9,7 @@ Picture img; // Draw everything into this Picture and display() will show it in 
 
 int main() {
     double time = get_time();
-    img.W = 300;
+    img.W = 400;
     img.H = 600;
     //the position on the board of the shape, from its top leftmost
     int shapeX = 0;
@@ -23,13 +23,16 @@ int main() {
     int currentcol[3] = {0,255,0};
     bool shapeout = true;
     int shapeint = 0;
+    bool isGameOver = false;
     cout << "Q: quit\n";
     while (display(img, 60)) {
         
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
         }
-        if (is_key_pressed('D')) {
+        if(!isGameOver)
+        {
+        if (is_key_pressed('D') || is_key_pressed(262)) {
             bool cantmove = false;
             int y = 0;
             while(y < 4)
@@ -53,7 +56,7 @@ int main() {
                 shapeX++;
             }
         }
-        if (is_key_pressed('A')) {
+        if (is_key_pressed('D') || is_key_pressed(263)) {
             bool cantmove = false;
             int y = 0;
             while(y < 4)
@@ -78,7 +81,7 @@ int main() {
             }
         }
 
-        if(is_key_pressed('S'))
+        if(is_key_pressed('D') || is_key_pressed(264))
         {
             bool canGoDown = true;
             shapeY = shapeY - 1;
@@ -105,7 +108,7 @@ int main() {
         }
         }
 
-        if(is_key_pressed('W'))
+        if(is_key_pressed('D') || is_key_pressed(265))
         {
             int tempShape[4][4] = {0};
             int y = 0;
@@ -156,7 +159,12 @@ int main() {
 
 
 
-
+        int x = 0;
+        while(x < 10)
+        {
+            if(game[0][x] == 1){isGameOver = true;}
+            x++;
+        }
         if(!shapeout)
         {
             shapeint = rand() % 4;
@@ -312,7 +320,7 @@ int main() {
                 y++;
             }
             shapeY = 0;
-            shapeX = 0;
+            shapeX = 4;
             shapeout = false;
         }
         bool rowDeleted = false;
@@ -452,11 +460,10 @@ int main() {
                 }
                 y++;
         }
+        }
     }
-
     return 0;
 }
-
 
 /*
 Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
