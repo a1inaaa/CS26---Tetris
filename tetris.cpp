@@ -16,8 +16,8 @@ int main() {
     int shapeY = 0;
     int game[20][10] = {0};
     int gamecol[20][10][3] = {0};
-    int currentShape[4][4] = {{0,1,0,0},
-                              {1,1,1,0},
+    int currentShape[4][4] = {{0,0,0,0},
+                              {1,1,1,1},
                               {0,0,0,0},
                               {0,0,0,0}};
     int currentcol[3] = {0,255,0};
@@ -229,44 +229,52 @@ int main() {
                     }
                 y++;
             }
-            shapeX = 4;
             shapeY = 0;
         }
         bool rowDeleted = false;
-        if(rowDeleted)
-        {
-
         
-        int emptyRow = -1;
-        y = 0;
-        while(y < 20)
+        y = 19;
+
+    while(y >= 0)
+    {
+        int x = 0;
+        bool rowEmpty = true;
+
+        while(x < 10)
         {
-            int x = 0;
-            bool rowEmpty = true;
-            while(x < 10)
+            if(game[y][x] == 0)
+                rowEmpty = false;
+
+            x++;
+        }
+
+        if(rowEmpty == false)
+        {
+            y--;
+            continue;
+        }
+
+        int tempy = y;
+
+        while(tempy > 0)
+        {
+            int tempx = 0;
+
+            while(tempx < 10)
             {
-                if(game[y][x] == 1)
-                {
-                    rowEmpty = false;
-                }
-                x++;
+                game[tempy][tempx] = game[tempy - 1][tempx];
+                tempx++;
             }
-            if(rowEmpty)
-            {
-                emptyRow = y;
-                int tempy = y;
-                while(tempy >= 0)
-                {
-                    int tempx = 0;
-                    while(tempx < 10)
-                    {
-                        game[y][x] = game[y - 1][x];
-                        tempx++;
-                    }
-                    tempy--;
-                }
-            }
-            y++;
+
+            tempy--;
+        }
+
+        int tempx = 0;
+
+        while(tempx < 10)
+        {
+            game[0][tempx] = 0;
+            tempx++;
         }
     }
 
