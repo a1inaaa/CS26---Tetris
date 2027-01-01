@@ -21,6 +21,8 @@ int main() {
                               {0,0,0,0},
                               {0,0,0,0}};
     int currentcol[3] = {0,255,0};
+    bool shapeout = true;
+    int shapeint = 0;
     cout << "Q: quit\n";
     while (display(img, 60)) {
         
@@ -155,7 +157,87 @@ int main() {
 
 
 
-
+        if(!shapeout)
+        {
+            shapeint = rand() % 4;
+            currentcol[0] = rand() % 256;
+            currentcol[1] = rand() % 256;
+            currentcol[2] = rand() % 256;
+            if(shapeint == 0)
+            {
+                int currentShapetemp[4][4] = {{0,1,0,0},
+                                              {1,1,1,0},
+                                              {0,0,0,0},
+                                              {0,0,0,0}};
+                int y = 0;
+                while(y < 4)
+                {
+                    int x = 0;
+                    while( x < 4)
+                    {
+                        currentShape[y][x] = currentShapetemp[y][x];
+                        x++;
+                    }
+                    y++;
+                }
+            }
+            if(shapeint == 1)
+            {
+                int currentShapetemp[4][4] = {{0,0,0,0},
+                                              {1,1,1,1},
+                                              {0,0,0,0},
+                                              {0,0,0,0}};
+                int y = 0;
+                while(y < 4)
+                {
+                    int x = 0;
+                    while( x < 4)
+                    {
+                        currentShape[y][x] = currentShapetemp[y][x];
+                        x++;
+                    }
+                    y++;
+                }
+            }
+            if(shapeint == 2)
+            {
+                int currentShapetemp[4][4] = {{1,1,0,0},
+                                              {1,1,0,0},
+                                              {0,0,0,0},
+                                              {0,0,0,0}};
+                int y = 0;
+                while(y < 4)
+                {
+                    int x = 0;
+                    while( x < 4)
+                    {
+                        currentShape[y][x] = currentShapetemp[y][x];
+                        x++;
+                    }
+                    y++;
+                }
+            }
+            if(shapeint == 3)
+            {
+                int currentShapetemp[4][4] = {{1,1,1,0},
+                                              {1,1,1,0},
+                                              {0,0,0,0},
+                                              {0,0,0,0}};
+                int y = 0;
+                while(y < 4)
+                {
+                    int x = 0;
+                    while( x < 4)
+                    {
+                        currentShape[y][x] = currentShapetemp[y][x];
+                        x++;
+                    }
+                    y++;
+                }
+            }
+            
+            shapeout = true;
+        }
         bool canGoDown = true;
         int cloneY = shapeY - 1;
         int cloneX = shapeX;
@@ -230,6 +312,8 @@ int main() {
                 y++;
             }
             shapeY = 0;
+            shapeX = 0;
+            shapeout = false;
         }
         bool rowDeleted = false;
         
@@ -296,9 +380,9 @@ int main() {
                         {
                             if(game[y][x] == 1)
                             {
-                                int colr = currentcol[0];
-                                int colg = currentcol[1];
-                                int colb = currentcol[2];
+                                int colr = gamecol[y][x][0];
+                                int colg = gamecol[y][x][1];
+                                int colb = gamecol[y][x][2];
                                 if(imgx == 29 || imgx == 0 || imgy == 29 || imgy == 0)
                                 {
                                     colr = 100;
