@@ -102,6 +102,60 @@ int main() {
             }
         }
         }
+
+        if(is_key_pressed('W'))
+        {
+            int tempShape[4][4] = {0};
+            int y = 0;
+            while(y < 4)
+            {
+                int x = 0;
+                while(x < 4)
+                {
+                    tempShape[x][3 - y] = currentShape[y][x];
+                    x++;
+                }
+                y++;
+            }
+
+            bool canTurn = true;
+            y = 0;
+            while(y < 4)
+            {
+            int x = 0;
+            while(x < 4)
+            {
+                if(tempShape[y][x] == 1)
+                {
+                    if(shapeY + y >= 20 || shapeX + x >= 10 || shapeX + x < 0 || game[shapeY + y][shapeX + x] == 1)
+                    {
+                        canTurn = false;
+                    }
+                }
+                x++;
+            }
+            y++;
+            }
+            if(canTurn)
+            {
+                int y = 0;
+                while(y < 4)
+                {
+                    int x = 0;
+                    while(x < 4)
+                    {
+                        currentShape[y][x] = tempShape[y][x];
+                        x++;
+                    }
+                    y++;
+                }
+            }
+        }
+
+
+
+
+
         bool canGoDown = true;
         int cloneY = shapeY - 1;
         int cloneX = shapeX;
@@ -175,9 +229,49 @@ int main() {
                     }
                 y++;
             }
-            shapeX = 0;
+            shapeX = 4;
             shapeY = 0;
         }
+        bool rowDeleted = false;
+        if(rowDeleted)
+        {
+
+        
+        int emptyRow = -1;
+        y = 0;
+        while(y < 20)
+        {
+            int x = 0;
+            bool rowEmpty = true;
+            while(x < 10)
+            {
+                if(game[y][x] == 1)
+                {
+                    rowEmpty = false;
+                }
+                x++;
+            }
+            if(rowEmpty)
+            {
+                emptyRow = y;
+                int tempy = y;
+                while(tempy >= 0)
+                {
+                    int tempx = 0;
+                    while(tempx < 10)
+                    {
+                        game[y][x] = game[y - 1][x];
+                        tempx++;
+                    }
+                    tempy--;
+                }
+            }
+            y++;
+        }
+    }
+
+
+
         y = 0;
         while(y < 20)
         {
