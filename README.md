@@ -1,8 +1,8 @@
 # CS26B Tetris Project
 
-**Name:**
+**Name:* Alina Usman*
 
-**Roll Number:**
+**Roll Number:*Bscs26058*
 
 **Deadline:** 16 December 2026
 
@@ -125,17 +125,25 @@ will lose these marks.
 ## My Project (fill this in)
 
 **How to use my program (controls):**
-
+ WASD or Arrow Keys
+ AD and horizontal arrows move the blocks
+ W and up arrow changes the block rotation if the path isnt blocked
+ S instantly placed the block on its projection
 - 
 
 **Features that work:**
-
+Score
+Block Projection
+Rotation
+Movement
+Instant Placement
 - 
 
 **Extra features (bonus):**
-
+Score text and tracking
+Selected Block movement status on console
 - 
 
 **Known problems / things that do not work:**
-
+None as of now
 - 

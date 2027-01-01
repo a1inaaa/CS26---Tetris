@@ -24,8 +24,11 @@ int main() {
     bool shapeout = true;
     int shapeint = 0;
     bool isGameOver = false;
+    int score = 0;
     cout << "Q: quit\n";
     while (display(img, 60)) {
+        img.DrawScore(300,5, 255,0,0,score);
+        
         
         if (is_key_pressed('Q')) {
             close_display();   // display() returns false next time, so the loop ends
@@ -56,7 +59,7 @@ int main() {
                 shapeX++;
             }
         }
-        if (is_key_pressed('D') || is_key_pressed(263)) {
+        if (is_key_pressed('A') || is_key_pressed(263)) {
             bool cantmove = false;
             int y = 0;
             while(y < 4)
@@ -81,7 +84,7 @@ int main() {
             }
         }
 
-        if(is_key_pressed('D') || is_key_pressed(264))
+        if(is_key_pressed('S') || is_key_pressed(264))
         {
             bool canGoDown = true;
             shapeY = shapeY - 1;
@@ -108,7 +111,7 @@ int main() {
         }
         }
 
-        if(is_key_pressed('D') || is_key_pressed(265))
+        if(is_key_pressed('W') || is_key_pressed(265))
         {
             int tempShape[4][4] = {0};
             int y = 0;
@@ -167,6 +170,7 @@ int main() {
         }
         if(!shapeout)
         {
+            score++;
             shapeint = rand() % 4;
             currentcol[0] = rand() % 256;
             currentcol[1] = rand() % 256;
